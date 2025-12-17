@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trebovanje - Stockly</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/logo.css">
+    <link rel="stylesheet" href="css/trebovanje.css">
+    <link rel="stylesheet" href="css/footer.css">
+</head>
+<body>
+    <!-- Impersonation Banner -->
+    <div id="impersonation-banner" class="impersonation-banner" style="display: none;">
+        <div class="banner-content">
+            <span class="banner-icon">👤</span>
+            <span class="banner-text">Pregledate kao: <strong id="impersonated-username"></strong></span>
+            <button id="exit-impersonation-btn" class="exit-impersonation-btn">Vrati se na admin nalog</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <a href="dashboard.html" class="logo-container">
+                    <svg class="logo-svg" width="28" height="28" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Bar Chart Background Bars -->
+                        <rect x="6" y="28" width="4" height="6" fill="url(#barGradient1)" rx="1"/>
+                        <rect x="12" y="24" width="4" height="10" fill="url(#barGradient2)" rx="1"/>
+                        <rect x="18" y="20" width="4" height="14" fill="url(#barGradient3)" rx="1"/>
+                        <rect x="24" y="16" width="4" height="18" fill="url(#barGradient4)" rx="1"/>
+                        
+                        <!-- Trend Line -->
+                        <path d="M8 30 L14 26 L20 22 L26 18 L28 16" stroke="url(#lineGradient)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                        
+                        <!-- Arrow Head - prilagođeno da se vidi cela -->
+                        <path d="M26 16 L30 12 L28 12 L28 10 L24 10 L24 12 L26 12 Z" fill="url(#arrowGradient)"/>
+                        
+                        <defs>
+                            <!-- Bar Gradients -->
+                            <linearGradient id="barGradient1" x1="0%" y1="100%" x2="0%" y2="0%">
+                                <stop offset="0%" style="stop-color:#4299E1;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#2B6CB0;stop-opacity:1" />
+                            </linearGradient>
+                            <linearGradient id="barGradient2" x1="0%" y1="100%" x2="0%" y2="0%">
+                                <stop offset="0%" style="stop-color:#4299E1;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#2B6CB0;stop-opacity:1" />
+                            </linearGradient>
+                            <linearGradient id="barGradient3" x1="0%" y1="100%" x2="0%" y2="0%">
+                                <stop offset="0%" style="stop-color:#4299E1;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#2B6CB0;stop-opacity:1" />
+                            </linearGradient>
+                            <linearGradient id="barGradient4" x1="0%" y1="100%" x2="0%" y2="0%">
+                                <stop offset="0%" style="stop-color:#4299E1;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#2B6CB0;stop-opacity:1" />
+                            </linearGradient>
+                            
+                            <!-- Line Gradient -->
+                            <linearGradient id="lineGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" style="stop-color:#4299E1;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#2B6CB0;stop-opacity:1" />
+                            </linearGradient>
+                            
+                            <!-- Arrow Gradient -->
+                            <linearGradient id="arrowGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" style="stop-color:#4299E1;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#2B6CB0;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <span class="logo-text">Stockly</span>
+                </a>
+                <div class="header-actions">
+                    <h1 style="margin: 0; font-size: 18px; font-weight: 600; color: var(--color-text-primary);" data-i18n="trebovanje">Trebovanje</h1>
+                    <button id="language-toggle" class="language-toggle" title="Promeni jezik">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="2" y1="12" x2="22" y2="12"/>
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                        </svg>
+                        <span>SR</span>
+                    </button>
+                    <a href="dashboard.html" class="back-btn">← Dashboard</a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Glavni layout sa dve kolone -->
+        <div class="main-layout">
+            <!-- Leva kolona: Artikli -->
+            <div class="articles-column">
+                <section class="articles-section">
+                    <div class="section-header">
+                        <h2 data-i18n="artikli">Artikli</h2>
+                        <div class="section-tabs">
+                            <button class="tab-btn active" data-section="pice" data-i18n="pice">Piće</button>
+                            <button class="tab-btn" data-section="hrana" data-i18n="hrana">Hrana</button>
+                            <button class="tab-btn" data-section="ostalo" data-i18n="ostalo">Ostalo</button>
+                        </div>
+                    </div>
+
+                    <!-- Forma za dodavanje novog artikla -->
+                    <div class="add-article-form">
+                        <input 
+                            type="text" 
+                            id="new-article-input" 
+                            data-i18n-placeholder="dodaj_novi_artikal"
+                            placeholder="Dodaj novi artikal" 
+                            class="new-article-input"
+                        >
+                        <button id="add-article-btn" class="add-article-btn">+</button>
+                    </div>
+
+                    <!-- Lista artikala -->
+                    <div id="articles-list" class="articles-list">
+                        <!-- Artikli će biti dinamički generisani -->
+                    </div>
+                </section>
+            </div>
+
+            <!-- Desna kolona: Korpa (sticky) -->
+            <div class="cart-column">
+                <section class="cart-section sticky-cart">
+                    <div class="cart-header">
+                        <h2 data-i18n="korpa">Korpa</h2>
+                        <button id="clear-cart-btn" class="clear-cart-btn" style="display: none;" data-i18n="obrisi_korpu">Obriši sve</button>
+                    </div>
+                    <div id="cart-container" class="cart-container">
+                        <p class="empty-cart" data-i18n="korpa_je_prazna">Korpa je prazna.<br>Dodajte artikle sa leve strane.</p>
+                    </div>
+
+                    <!-- Sekcija za dodatne informacije -->
+                    <div class="info-section">
+                        <div class="form-row-small">
+                            <div class="form-group-small">
+                                <label for="priority-select" data-i18n="prioritet">Prioritet:</label>
+                                <select id="priority-select" class="form-select-small">
+                                    <option value="STANDARD" data-i18n="standard">Standard</option>
+                                    <option value="HITNO" data-i18n="hitno">HITNO</option>
+                                    <option value="NISKI" data-i18n="niski_prioritet">Niski prioritet</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sekcija za šablone i istoriju -->
+                    <div class="templates-section">
+                        <button id="save-template-btn" class="template-btn">
+                            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                                <polyline points="17 21 17 13 7 13 7 21"/>
+                                <polyline points="7 3 7 8 15 8"/>
+                            </svg>
+                            <span data-i18n="sacuvaj_kao_sablon">Sačuvaj kao šablon</span>
+                        </button>
+                        <button id="load-template-btn" class="template-btn">
+                            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14 2 14 8 20 8"/>
+                                <line x1="16" y1="13" x2="8" y2="13"/>
+                                <line x1="16" y1="17" x2="8" y2="17"/>
+                                <polyline points="10 9 9 9 8 9"/>
+                            </svg>
+                            <span data-i18n="ucitaj_sablon">Učitaj šablon</span>
+                        </button>
+                        <button id="view-history-btn" class="template-btn">
+                            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M3 3v18h18"/>
+                                <path d="M18 17V9M12 17V5M6 17v-3"/>
+                            </svg>
+                            <span data-i18n="istorija">Istorija</span>
+                        </button>
+                    </div>
+
+                    <!-- Sekcija za slanje trebovanja -->
+                    <div class="send-section">
+                        <div class="action-buttons">
+                            <button id="save-trebovanje-btn" class="action-btn save-btn">
+                                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                                    <polyline points="17 21 17 13 7 13 7 21"/>
+                                    <polyline points="7 3 7 8 15 8"/>
+                                </svg>
+                                <span data-i18n="sacuvaj">Sačuvaj</span>
+                            </button>
+                            <button id="copy-btn" class="action-btn copy-btn">
+                                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                                </svg>
+                                <span data-i18n="kopiraj">Kopiraj</span>
+                            </button>
+                            <button id="whatsapp-btn" class="action-btn whatsapp-btn">
+                                <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+                                </svg>
+                                <span>WhatsApp</span>
+                            </button>
+                            <button id="viber-btn" class="action-btn viber-btn">
+                                <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12.5 0C5.8 0 .3 4.8.1 11.4c0 1.2.2 2.4.6 3.5L0 24l9.2-2.4c1 .3 2 .4 3 .4h.3c6.6-.2 11.9-5.3 11.9-11.9C24 5.4 18.9.1 12.5 0zm.1 19.4c-.8 0-1.6-.1-2.4-.3l-1.5-.4-1.5.4-3.3.9.9-3.2.4-1.5-.4-1.5c-.2-.8-.3-1.6-.3-2.4 0-5.2 4.3-9.4 9.5-9.4s9.4 4.2 9.4 9.4-4.2 9.4-9.4 9.4z"/>
+                                </svg>
+                                <span>Viber</span>
+                            </button>
+                        </div>
+                        <div id="message-preview" class="message-preview"></div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <a href="dashboard.html" class="footer-logo">
+                        <svg class="logo-svg" width="24" height="24" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="6" y="28" width="4" height="6" fill="url(#barGradient1)" rx="1"/>
+                            <rect x="12" y="24" width="4" height="10" fill="url(#barGradient2)" rx="1"/>
+                            <rect x="18" y="20" width="4" height="14" fill="url(#barGradient3)" rx="1"/>
+                            <rect x="24" y="16" width="4" height="18" fill="url(#barGradient4)" rx="1"/>
+                            <path d="M8 30 L14 26 L20 22 L26 18 L28 16" stroke="url(#lineGradient)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                            <path d="M26 16 L30 12 L28 12 L28 10 L24 10 L24 12 L26 12 Z" fill="url(#arrowGradient)"/>
+                            <defs>
+                                <linearGradient id="barGradient1" x1="0%" y1="100%" x2="0%" y2="0%">
+                                    <stop offset="0%" style="stop-color:#4299E1;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#2B6CB0;stop-opacity:1" />
+                                </linearGradient>
+                                <linearGradient id="barGradient2" x1="0%" y1="100%" x2="0%" y2="0%">
+                                    <stop offset="0%" style="stop-color:#4299E1;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#2B6CB0;stop-opacity:1" />
+                                </linearGradient>
+                                <linearGradient id="barGradient3" x1="0%" y1="100%" x2="0%" y2="0%">
+                                    <stop offset="0%" style="stop-color:#4299E1;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#2B6CB0;stop-opacity:1" />
+                                </linearGradient>
+                                <linearGradient id="barGradient4" x1="0%" y1="100%" x2="0%" y2="0%">
+                                    <stop offset="0%" style="stop-color:#4299E1;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#2B6CB0;stop-opacity:1" />
+                                </linearGradient>
+                                <linearGradient id="lineGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" style="stop-color:#4299E1;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#2B6CB0;stop-opacity:1" />
+                                </linearGradient>
+                                <linearGradient id="arrowGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" style="stop-color:#4299E1;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#2B6CB0;stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        <span class="logo-text">Stockly</span>
+                    </a>
+                    <p class="footer-description" data-i18n="footer_description">Profesionalni sistem za upravljanje zalihama i trebovanjima.</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3 class="footer-section-title" data-i18n="navigacija">Navigacija</h3>
+                    <ul class="footer-links">
+                        <li><a href="dashboard.html" class="footer-link" data-i18n="dashboard">Dashboard</a></li>
+                        <li><a href="index.html" class="footer-link" data-i18n="trebovanje">Trebovanje</a></li>
+                        <li><a href="articles.html" class="footer-link" data-i18n="artikli">Artikli</a></li>
+                        <li><a href="history.html" class="footer-link" data-i18n="istorija">Istorija</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section admin-only" id="footer-resources">
+                    <h3 class="footer-section-title" data-i18n="resursi">Resursi</h3>
+                    <ul class="footer-links">
+                        <li><a href="analytics.html" class="footer-link" data-i18n="analitika">Analitika</a></li>
+                        <li><a href="users.html" class="footer-link" data-i18n="korisnici">Korisnici</a></li>
+                        <li><a href="audit.html" class="footer-link" data-i18n="audit_log">Audit Log</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3 class="footer-section-title" data-i18n="kontakt">Kontakt</h3>
+                    <div class="footer-social">
+                        <a href="#" class="social-link" aria-label="Email" title="Email">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                <polyline points="22,6 12,13 2,6"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="WhatsApp" title="WhatsApp">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Viber" title="Viber">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12.5 0C5.8 0 .3 4.8.1 11.4c0 1.2.2 2.4.6 3.5L0 24l9.2-2.4c1 .3 2 .4 3 .4h.3c6.6-.2 11.9-5.3 11.9-11.9C24 5.4 18.9.1 12.5 0zm.1 19.4c-.8 0-1.6-.1-2.4-.3l-1.5-.4-1.5.4-3.3.9.9-3.2.4-1.5-.4-1.5c-.2-.8-.3-1.6-.3-2.4 0-5.2 4.3-9.4 9.5-9.4s9.4 4.2 9.4 9.4-4.2 9.4-9.4 9.4z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="footer-copyright">
+                    &copy; <span id="current-year"></span> Stockly. <span data-i18n="sva_prava_zadrzana">Sva prava zadržana.</span>
+                </p>
+                <div class="footer-legal">
+                    <a href="#" class="footer-legal-link" data-i18n="pravila_privatnosti">Pravila privatnosti</a>
+                    <a href="#" class="footer-legal-link" data-i18n="uslovi_koriscenja">Uslovi korišćenja</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/audit.js"></script>
+    <script src="js/toast.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/article.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/message.js"></script>
+    <script src="js/history.js"></script>
+    <script src="js/templates.js"></script>
+    <script src="js/safety.js"></script>
+    <script src="js/analytics.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/language.js"></script>
+    <script src="js/app.js"></script>
+    <link rel="stylesheet" href="css/toast.css">
+    <script>
+        // Postavi trenutnu godinu u footer i sakrij admin sekcije za zaposlene
+        document.addEventListener('DOMContentLoaded', function() {
+            const yearElement = document.getElementById('current-year');
+            if (yearElement) {
+                yearElement.textContent = new Date().getFullYear();
+            }
+            
+            // Proveri da li je korisnik admin i prikaži/sakrij admin sekcije
+            if (typeof isAdmin === 'function' && typeof getCurrentUser === 'function') {
+                const user = getCurrentUser();
+                const isUserAdmin = user && user.role === 'admin';
+                
+                const adminSections = document.querySelectorAll('.footer-section.admin-only');
+                adminSections.forEach(section => {
+                    if (isUserAdmin) {
+                        section.classList.add('show');
+                    } else {
+                        section.classList.remove('show');
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

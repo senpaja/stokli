@@ -1,0 +1,224 @@
+/* Audit log stranica stilovi */
+
+.audit-section {
+    padding: 20px;
+}
+
+.filters {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    display: flex;
+    gap: 15px;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+    min-width: 200px;
+}
+
+.filter-group label {
+    font-size: 12px;
+    font-weight: 500;
+    color: #666;
+}
+
+.filter-select,
+.filter-input {
+    padding: 10px;
+    border: 2px solid #e0e0e0;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: border-color 0.3s;
+}
+
+.filter-select:focus,
+.filter-input:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.export-btn {
+    padding: 10px 20px;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+.export-btn:hover {
+    background: #5568d3;
+    transform: translateY(-2px);
+}
+
+.audit-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.audit-item {
+    background: white;
+    border-left: 4px solid #667eea;
+    border-radius: 8px;
+    padding: 15px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: all 0.2s;
+}
+
+.audit-item:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transform: translateX(4px);
+}
+
+.audit-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.audit-action {
+    font-weight: 600;
+    color: #333;
+    font-size: 16px;
+}
+
+.audit-timestamp {
+    font-size: 12px;
+    color: #999;
+    white-space: nowrap;
+}
+
+.audit-user {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 8px;
+}
+
+.audit-user strong {
+    color: #333;
+}
+
+.audit-details {
+    background: #f8f9fa;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    color: #666;
+    margin-top: 10px;
+    font-family: 'Courier New', monospace;
+}
+
+.impersonation-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    background: #ffa502;
+    color: white;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 500;
+    margin-left: 8px;
+}
+
+.empty-message {
+    text-align: center;
+    color: #999;
+    padding: 40px;
+    font-style: italic;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN - AUDIT
+   ============================================ */
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .audit-section {
+        padding: var(--spacing-lg);
+    }
+    
+    .filters {
+        padding: var(--spacing-lg);
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .audit-section {
+        padding: var(--spacing-md);
+    }
+    
+    .filters {
+        flex-direction: column;
+        padding: var(--spacing-md);
+        gap: var(--spacing-sm);
+    }
+
+    .filter-group {
+        width: 100%;
+        min-width: 100%;
+    }
+
+    .export-btn {
+        width: 100%;
+    }
+    
+    .audit-item {
+        padding: var(--spacing-md);
+    }
+    
+    .audit-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .audit-timestamp {
+        font-size: 11px;
+    }
+}
+
+/* Small mobile */
+@media (max-width: 480px) {
+    .audit-section {
+        padding: var(--spacing-sm);
+    }
+    
+    .filters {
+        padding: var(--spacing-sm);
+        border-radius: var(--radius-md);
+    }
+    
+    .audit-item {
+        padding: var(--spacing-sm);
+        border-left-width: 3px;
+    }
+    
+    .audit-action {
+        font-size: 14px;
+    }
+    
+    .audit-user {
+        font-size: 12px;
+    }
+    
+    .audit-details {
+        font-size: 11px;
+        padding: var(--spacing-xs);
+    }
+}
+

@@ -1,0 +1,32 @@
+<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Top-left triangle -->
+  <path d="M8 8L8 16L16 8L8 8Z" fill="url(#gradient1)"/>
+  <!-- Top-left square -->
+  <rect x="8" y="16" width="8" height="8" fill="url(#gradient1)"/>
+  <!-- Top-right square -->
+  <rect x="16" y="16" width="8" height="8" fill="url(#gradient2)"/>
+  <!-- Middle square -->
+  <rect x="16" y="24" width="8" height="8" fill="url(#gradient2)"/>
+  <!-- Right square -->
+  <rect x="24" y="24" width="8" height="8" fill="url(#gradient3)"/>
+  <!-- Bottom-left square -->
+  <rect x="8" y="24" width="8" height="8" fill="url(#gradient3)"/>
+  <!-- Bottom-right triangle -->
+  <path d="M24 32L32 32L32 24L24 32Z" fill="url(#gradient3)"/>
+  
+  <defs>
+    <linearGradient id="gradient1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#60a5fa;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#3b82f6;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="gradient2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2563eb;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="gradient3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#2563eb;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1d4ed8;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+</svg>
+

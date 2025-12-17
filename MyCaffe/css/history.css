@@ -1,0 +1,219 @@
+/* History stranica stilovi */
+
+.history-section {
+    padding: 20px;
+}
+
+.history-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.history-item {
+    background: white;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 20px;
+    transition: all 0.2s;
+}
+
+.history-item:hover {
+    border-color: #667eea;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+    transform: translateY(-2px);
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.history-info {
+    flex: 1;
+}
+
+.history-date {
+    font-size: 14px;
+    color: #999;
+    margin-bottom: 5px;
+}
+
+.history-user {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 8px;
+}
+
+.history-meta {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: #666;
+}
+
+.meta-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.priority-badge {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.priority-badge.HITNO {
+    background: #ff4757;
+    color: white;
+}
+
+.priority-badge.STANDARD {
+    background: #667eea;
+    color: white;
+}
+
+.priority-badge.NISKI {
+    background: #999;
+    color: white;
+}
+
+.history-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.history-btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.load-btn {
+    background: #667eea;
+    color: white;
+}
+
+.load-btn:hover {
+    background: #5568d3;
+}
+
+.delete-btn {
+    background: #ff4757;
+    color: white;
+}
+
+.delete-btn:hover {
+    background: #ff3838;
+}
+
+.history-items-preview {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 15px;
+    font-size: 13px;
+    line-height: 1.8;
+    max-height: 150px;
+    overflow-y: auto;
+}
+
+.empty-message {
+    text-align: center;
+    color: #999;
+    padding: 40px;
+    font-style: italic;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN - HISTORY
+   ============================================ */
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .history-section {
+        padding: var(--spacing-lg);
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .history-section {
+        padding: var(--spacing-md);
+    }
+    
+    .history-item {
+        padding: var(--spacing-md);
+    }
+    
+    .history-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .history-info {
+        width: 100%;
+    }
+    
+    .history-meta {
+        flex-direction: column;
+        gap: var(--spacing-xs);
+    }
+
+    .history-actions {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .history-btn {
+        width: 100%;
+    }
+    
+    .history-items-preview {
+        font-size: 12px;
+        padding: var(--spacing-sm);
+    }
+}
+
+/* Small mobile */
+@media (max-width: 480px) {
+    .history-section {
+        padding: var(--spacing-sm);
+    }
+    
+    .history-item {
+        padding: var(--spacing-sm);
+        border-radius: var(--radius-md);
+    }
+    
+    .history-date {
+        font-size: 12px;
+    }
+    
+    .history-user {
+        font-size: 14px;
+    }
+    
+    .history-meta {
+        font-size: 11px;
+    }
+    
+    .history-btn {
+        font-size: 12px;
+        padding: var(--spacing-xs) var(--spacing-sm);
+    }
+}
+
